@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolScope — Solana Token Due-Diligence Agent</title>
+<meta name="description" content="Give SolScope a Solana token ticker or contract address. It pulls live CoinGecko market data, DEX data and Solana onchain facts, then writes a grounded due-diligence memo where every number cites its source.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">◆ SolScope</div>
+    <div class="tag">Solana Token Due-Diligence Agent — Long Tail Hackathon · AI Agents track</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Before you buy the ticker,<br>read the memo.</h1>
+    <p class="lede">Paste a Solana token ticker or contract address. SolScope pulls <strong>live CoinGecko market data</strong>, DEX pairs and Solana onchain facts, then scores the token and writes a memo where <strong>every number cites its source</strong>. No invented figures, no API key needed.</p>
+  </section>
+
+  <section class="panel">
+    <form id="form">
+      <label for="q">Token ticker or contract address</label>
+      <div class="row">
+        <input id="q" type="text" placeholder="BONK, RAY, or a mint address…" autocomplete="off" spellcheck="false">
+        <button id="run" type="submit">Run due diligence</button>
+      </div>
+      <div class="examples">
+        Try:
+        <button type="button" data-token="BONK">BONK</button>
+        <button type="button" data-token="RAY">RAY</button>
+        <button type="button" data-token="JUP">JUP</button>
+        <button type="button" data-token="WIF">WIF</button>
+      </div>
+      <p class="fine">Runs entirely in your browser against the public CoinGecko API, DexScreener and Solana RPC. No key, no account, no data leaves your tab except the API calls themselves. Public CoinGecko is rate-limited — if you hit the limit, wait a minute and retry. For higher limits, use the CLI with a CoinGecko API key (see the repo README).</p>
+    </form>
+    <ol id="steps" class="steps" hidden></ol>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section id="report" class="report" hidden>
+    <p id="sample-note" class="sample-note" hidden></p>
+    <div class="score-card">
+      <div class="score-num"><span id="score">–</span><small>/100</small></div>
+      <div class="score-meta">
+        <div class="token-line"><span id="token-name">–</span> <span id="token-symbol" class="sym">–</span></div>
+        <div class="mint" id="token-mint">–</div>
+        <div class="risk" id="risk">–</div>
+        <div class="bar"><div id="bar-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="memo" id="memo"></div>
+
+    <h2>Key numbers</h2>
+    <div class="grid" id="numbers"></div>
+
+    <h2>7-day price <span class="src">CoinGecko API</span></h2>
+    <canvas id="spark" width="860" height="180"></canvas>
+
+    <h2>Checks</h2>
+    <ul class="checks" id="checks"></ul>
+
+    <div id="flags" class="flags" hidden>
+      <h3>Red flags</h3>
+      <ul id="flag-list"></ul>
+    </div>
+
+    <h2>Top DEX pairs <span class="src">DexScreener API</span></h2>
+    <table class="pairs">
+      <thead><tr><th>DEX</th><th>Pair</th><th>Price</th><th>Liquidity</th><th>24h vol</th><th>24h</th><th>Txns 24h</th></tr></thead>
+      <tbody id="pairs"></tbody>
+    </table>
+
+    <h2 id="peers-title">Category peers <span class="src">CoinGecko API</span></h2>
+    <table class="pairs" id="peers-table">
+      <thead><tr><th>Token</th><th>Price</th><th>Market cap</th><th>24h</th></tr></thead>
+      <tbody id="peers"></tbody>
+    </table>
+
+    <h2>Onchain facts <span class="src">Solana RPC</span></h2>
+    <div class="grid" id="onchain"></div>
+
+    <p class="fine" id="attribution"></p>
+    <p class="fine">Not financial advice. Verify every number against its source before acting.</p>
+    <p class="fine">Fetched <span id="fetched-at"></span> · SolScope for the Long Tail Hackathon (Superteam × CoinGecko API), AI Agents track.</p>
+  </section>
+</main>
+
+<footer class="wrap fine">
+  Market data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>.
+  DEX data by DexScreener API. Onchain data by Solana RPC. Source code on
+  <a href="https://github.com/rizalaja90-cpu/solscope" target="_blank" rel="noopener">GitHub</a>.
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

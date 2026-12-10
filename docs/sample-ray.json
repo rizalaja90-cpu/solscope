@@ -1,0 +1,358 @@
+{
+  "product": "SolScope — Solana Token Due-Diligence Agent",
+  "input": "RAY",
+  "fetchedAt": "2026-12-10T17:57:57.003Z",
+  "token": {
+    "address": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+    "name": "Raydium",
+    "symbol": "RAY",
+    "coingeckoId": "raydium",
+    "image": "https://coin-images.coingecko.com/coins/images/13928/small/PSigc4ie_400x400.jpg?1696513668",
+    "homepage": "https://raydium.io/",
+    "categories": [
+      "Decentralized Exchange (DEX)",
+      "Exchange-based Tokens",
+      "Decentralized Finance (DeFi)",
+      "Yield Farming",
+      "Automated Market Maker (AMM)",
+      "Perpetuals",
+      "Solana Ecosystem",
+      "Launchpad",
+      "GMCI DeFi Index",
+      "GMCI Index"
+    ]
+  },
+  "analysis": {
+    "score": 82,
+    "risk": "LOW",
+    "earned": 78,
+    "possible": 95,
+    "findings": [
+      {
+        "id": "liquidity",
+        "label": "Top-pair liquidity",
+        "status": "pass",
+        "detail": "Top pair (raydium) holds $5.30M liquidity.",
+        "source": "DexScreener API",
+        "value": 5296223.74
+      },
+      {
+        "id": "volume",
+        "label": "24h volume vs market cap",
+        "status": "warn",
+        "detail": "24h volume $12.40M is 3.9% of a $317.32M market cap.",
+        "source": "CoinGecko API",
+        "value": 0.03907920873590844
+      },
+      {
+        "id": "mint-authority",
+        "label": "Mint authority renounced",
+        "status": "pass",
+        "detail": "Mint authority is renounced — no new tokens can be minted.",
+        "source": "Solana RPC (mainnet-beta)",
+        "value": null
+      },
+      {
+        "id": "freeze-authority",
+        "label": "Freeze authority renounced",
+        "status": "pass",
+        "detail": "Freeze authority is renounced — holdings cannot be frozen.",
+        "source": "Solana RPC (mainnet-beta)",
+        "value": null
+      },
+      {
+        "id": "trend-7d",
+        "label": "7-day price trend",
+        "status": "pass",
+        "detail": "Price moved -8.4% over the last 7 days.",
+        "source": "CoinGecko API",
+        "value": -8.381546905040915
+      },
+      {
+        "id": "change-24h",
+        "label": "24h price change",
+        "status": "pass",
+        "detail": "Price moved -1.3% in the last 24h.",
+        "source": "CoinGecko API",
+        "value": -1.27948
+      },
+      {
+        "id": "supply",
+        "label": "Circulating share of supply",
+        "status": "fail",
+        "detail": "49% of supply is circulating — the rest can still hit the market.",
+        "source": "CoinGecko API",
+        "value": 0.4864231304983659
+      },
+      {
+        "id": "pair-age",
+        "label": "Top-pair age",
+        "status": "pass",
+        "detail": "Top pair is 1474 days old.",
+        "source": "DexScreener API",
+        "value": 1473.6479003587963
+      },
+      {
+        "id": "holders",
+        "label": "Holder count",
+        "status": "skip",
+        "detail": "Holder data needs a CoinGecko Analyst key (optional).",
+        "source": "CoinGecko API",
+        "value": null
+      }
+    ],
+    "redFlags": [],
+    "memo": "Raydium (RAY) scores 82/100 — LOW risk. Price $1.18 with a $317.32M market cap and $12.40M traded in 24h. No hard red flags in the checks that ran. Strongest points: Top-pair liquidity, Mint authority renounced, Freeze authority renounced, 7-day price trend, 24h price change, Top-pair age. Weakest points: Circulating share of supply. This is a data memo, not financial advice. Verify every number against its source before acting.",
+    "keyNumbers": {
+      "price": 1.18,
+      "marketCap": 317320908,
+      "fdv": 652355713,
+      "volume24h": 12400650,
+      "change24h": -1.27948,
+      "change7d": -9.81563,
+      "change30d": -28.42345,
+      "ath": 16.83,
+      "athChangePct": -93.01731,
+      "liquidityUsd": 5296223.74,
+      "circulatingSupply": 269963496.376178,
+      "totalSupply": 554997243.037325,
+      "holders": null
+    }
+  },
+  "chart": {
+    "days": 7,
+    "points": [
+      {
+        "t": 1796320800000,
+        "p": 1.2824072296001912
+      },
+      {
+        "t": 1796342400000,
+        "p": 1.3081812953240968
+      },
+      {
+        "t": 1796364000000,
+        "p": 1.2443072567621054
+      },
+      {
+        "t": 1796385600000,
+        "p": 1.2533687251524974
+      },
+      {
+        "t": 1796407200000,
+        "p": 1.2209765335642606
+      },
+      {
+        "t": 1796428800000,
+        "p": 1.0714554943008516
+      },
+      {
+        "t": 1796450400000,
+        "p": 1.0909593520036702
+      },
+      {
+        "t": 1796472000000,
+        "p": 1.0539483963699112
+      },
+      {
+        "t": 1796493600000,
+        "p": 1.0712096416553225
+      },
+      {
+        "t": 1796515200000,
+        "p": 1.0626620937378948
+      },
+      {
+        "t": 1796536800000,
+        "p": 1.0945715426403364
+      },
+      {
+        "t": 1796558400000,
+        "p": 1.2386940188214606
+      },
+      {
+        "t": 1796580000000,
+        "p": 1.2425264164663206
+      },
+      {
+        "t": 1796601600000,
+        "p": 1.2326815502544763
+      },
+      {
+        "t": 1796623200000,
+        "p": 1.234647846866656
+      },
+      {
+        "t": 1796644800000,
+        "p": 1.2164169684024813
+      },
+      {
+        "t": 1796666400000,
+        "p": 1.1854888737508547
+      },
+      {
+        "t": 1796688000000,
+        "p": 1.1900845132873465
+      },
+      {
+        "t": 1796709600000,
+        "p": 1.1999697981828248
+      },
+      {
+        "t": 1796731200000,
+        "p": 1.221886835522459
+      },
+      {
+        "t": 1796752800000,
+        "p": 1.1946490853545775
+      },
+      {
+        "t": 1796774400000,
+        "p": 1.1936228977080552
+      },
+      {
+        "t": 1796796000000,
+        "p": 1.1681843895218904
+      },
+      {
+        "t": 1796817600000,
+        "p": 1.1700691078471193
+      },
+      {
+        "t": 1796839200000,
+        "p": 1.1914545213519807
+      },
+      {
+        "t": 1796860800000,
+        "p": 1.2093870033014587
+      },
+      {
+        "t": 1796882400000,
+        "p": 1.2011925506741175
+      },
+      {
+        "t": 1796904000000,
+        "p": 1.1847626518101058
+      },
+      {
+        "t": 1796925410000,
+        "p": 1.1749216661376154
+      }
+    ]
+  },
+  "pairs": [
+    {
+      "dex": "raydium",
+      "pairAddress": "6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg",
+      "baseSymbol": "RAY",
+      "quoteSymbol": "USDC",
+      "priceUsd": 1.17,
+      "liquidityUsd": 5296223.74,
+      "volume24h": 235631.76,
+      "change24h": -1.64,
+      "change6h": -0.84,
+      "change5m": null,
+      "txns24h": 1578,
+      "buys24h": 853,
+      "sells24h": 725,
+      "pairCreatedAt": 1669602311000,
+      "url": "https://dexscreener.com/solana/6ummuiyobjsrhakaobjw8bvkmjtdvxaebtbt7rxwo1mg",
+      "fdv": 651577854,
+      "marketCap": 316941460
+    },
+    {
+      "dex": "raydium",
+      "pairAddress": "AVs9TA4nWDzfPJE9gGVNJMVhcQy3V9PGazuz33BfG2RA",
+      "baseSymbol": "RAY",
+      "quoteSymbol": "SOL",
+      "priceUsd": 1.17,
+      "liquidityUsd": 3030113.04,
+      "volume24h": 25270.51,
+      "change24h": -1.44,
+      "change6h": -0.41,
+      "change5m": null,
+      "txns24h": 257,
+      "buys24h": 190,
+      "sells24h": 67,
+      "pairCreatedAt": 1669602333000,
+      "url": "https://dexscreener.com/solana/avs9ta4nwdzfpje9ggvnjmvhcqy3v9pgazuz33bfg2ra",
+      "fdv": 654393862,
+      "marketCap": 318311227
+    },
+    {
+      "dex": "raydium",
+      "pairAddress": "DVa7Qmb5ct9RCpaU7UTpSaf3GVMYz17vNVU67XpdCRut",
+      "baseSymbol": "RAY",
+      "quoteSymbol": "USDT",
+      "priceUsd": 1.17,
+      "liquidityUsd": 1300449.6,
+      "volume24h": 41894.01,
+      "change24h": -1.62,
+      "change6h": -1.3,
+      "change5m": -0.01,
+      "txns24h": 885,
+      "buys24h": 446,
+      "sells24h": 439,
+      "pairCreatedAt": 1669602314000,
+      "url": "https://dexscreener.com/solana/dva7qmb5ct9rcpau7utpsaf3gvmyz17vnvu67xpdcrut",
+      "fdv": 651950249,
+      "marketCap": 317122601
+    }
+  ],
+  "comparables": [],
+  "onchain": {
+    "supply": 554997242.712427,
+    "supplyRaw": "554997242712427",
+    "decimals": 6,
+    "mintAuthority": null,
+    "freezeAuthority": null,
+    "recentSignatures": [
+      {
+        "signature": "4gCLtjsJm8ALwd7YGZe46yD9RpPXvM2mjfo5tmawCkyhHPx23TJLyPuXoEMAbndnCREkcCYLihLxYDJU9w41br31",
+        "slot": 479891884,
+        "blockTime": 1796925487
+      },
+      {
+        "signature": "3MuV2Rnwu41fYWeUg3NiX4UJeAVBTfgUiuDuASNmkJLTVGCjFSEMUqAnTV3tcL6vWa93yAknQAtMSgT15BexNykP",
+        "slot": 479891884,
+        "blockTime": 1796925487
+      },
+      {
+        "signature": "8qTLRPeYPPWpKXSpofWgM9cbPUR2R2c4di6GoMXPvQipSgk8iiq7VGua1KgaxxssuMNQMUdZ8xsnP3iMuq4r9EY",
+        "slot": 479891866,
+        "blockTime": 1796925483
+      },
+      {
+        "signature": "2qqNevNVgMturtWgpHmmNXFgCNxpDapv6md2kY4r5rFhzz9W1226b6NFzimmSZasWDaxZZDghwP7hH5AtWZknj8S",
+        "slot": 479891866,
+        "blockTime": 1796925483
+      },
+      {
+        "signature": "4uqM8BzFZYFchVAKJmLswZwVL58Ec9JL6xUESP28DfQSrhM1ZLnJrTA51fNvDWq5upLiJUJxQyiaXCjFrKqx9Fdw",
+        "slot": 479891859,
+        "blockTime": 1796925481
+      }
+    ]
+  },
+  "proInfo": null,
+  "errors": {
+    "coingecko": null,
+    "dexscreener": null,
+    "solana": null
+  },
+  "dataSources": [
+    {
+      "name": "CoinGecko API",
+      "what": "Price, market cap, volume, price history, categories, comparables"
+    },
+    {
+      "name": "DexScreener API",
+      "what": "Top DEX pairs, liquidity, 24h volume, pair age"
+    },
+    {
+      "name": "Solana RPC (mainnet-beta)",
+      "what": "Token supply, mint authority, freeze authority, recent signatures"
+    }
+  ],
+  "attribution": "Market data by CoinGecko API. DEX data by DexScreener API. Onchain data by Solana RPC."
+}
