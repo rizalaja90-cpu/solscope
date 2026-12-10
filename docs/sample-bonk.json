@@ -1,7 +1,7 @@
 {
   "product": "SolScope — Solana Token Due-Diligence Agent",
-  "input": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-  "fetchedAt": "2026-12-10T17:57:29.594Z",
+  "input": "BONK",
+  "fetchedAt": "2026-12-10T19:24:27.300Z",
   "token": {
     "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
     "name": "Bonk",
@@ -29,33 +29,33 @@
     ]
   },
   "analysis": {
-    "score": 89,
+    "score": 82,
     "risk": "LOW",
-    "earned": 85,
+    "earned": 78,
     "possible": 95,
     "findings": [
       {
         "id": "liquidity",
         "label": "Top-pair liquidity",
         "status": "warn",
-        "detail": "Top pair (meteora) holds $189.2K liquidity.",
+        "detail": "Top pair (meteora) holds $189.1K liquidity.",
         "source": "DexScreener API",
-        "value": 189212.12
+        "value": 189120.5
       },
       {
         "id": "volume",
         "label": "24h volume vs market cap",
-        "status": "pass",
-        "detail": "24h volume $17.19M is 10.4% of a $164.91M market cap.",
+        "status": "warn",
+        "detail": "24h volume $16.07M is 9.8% of a $164.40M market cap.",
         "source": "CoinGecko API",
-        "value": 0.10425036429451169
+        "value": 0.09777534338753913
       },
       {
         "id": "mint-authority",
         "label": "Mint authority renounced",
         "status": "pass",
         "detail": "Mint authority is renounced — no new tokens can be minted.",
-        "source": "Solana RPC (mainnet-beta)",
+        "source": "Solana RPC (mainnet-beta + fallback)",
         "value": null
       },
       {
@@ -63,24 +63,24 @@
         "label": "Freeze authority renounced",
         "status": "pass",
         "detail": "Freeze authority is renounced — holdings cannot be frozen.",
-        "source": "Solana RPC (mainnet-beta)",
+        "source": "Solana RPC (mainnet-beta + fallback)",
         "value": null
       },
       {
         "id": "trend-7d",
         "label": "7-day price trend",
         "status": "pass",
-        "detail": "Price moved -8.8% over the last 7 days.",
+        "detail": "Price moved -6.8% over the last 7 days.",
         "source": "CoinGecko API",
-        "value": -8.782679123165101
+        "value": -6.803751957188655
       },
       {
         "id": "change-24h",
         "label": "24h price change",
         "status": "pass",
-        "detail": "Price moved -2.0% in the last 24h.",
+        "detail": "Price moved -1.2% in the last 24h.",
         "source": "CoinGecko API",
-        "value": -1.98228
+        "value": -1.17759
       },
       {
         "id": "supply",
@@ -88,7 +88,7 @@
         "status": "pass",
         "detail": "100% of supply is circulating — the rest can still hit the market.",
         "source": "CoinGecko API",
-        "value": 0.99999999950294
+        "value": 0.9999999999999887
       },
       {
         "id": "pair-age",
@@ -96,7 +96,7 @@
         "status": "pass",
         "detail": "Top pair is 511 days old.",
         "source": "DexScreener API",
-        "value": 511.08782207175926
+        "value": 511.1482683101852
       },
       {
         "id": "holders",
@@ -108,20 +108,20 @@
       }
     ],
     "redFlags": [],
-    "memo": "Bonk (BONK) scores 89/100 — LOW risk. Price $0.00000187 with a $164.91M market cap and $17.19M traded in 24h. No hard red flags in the checks that ran. Strongest points: 24h volume vs market cap, Mint authority renounced, Freeze authority renounced, 7-day price trend, 24h price change, Circulating share of supply, Top-pair age. Weakest points: none. This is a data memo, not financial advice. Verify every number against its source before acting.",
+    "memo": "Bonk (BONK) scores 82/100 — LOW risk. Price $0.00000187 with a $164.40M market cap and $16.07M traded in 24h. No hard red flags in the checks that ran. Strongest points: Mint authority renounced, Freeze authority renounced, 7-day price trend, 24h price change, Circulating share of supply, Top-pair age. Weakest points: none. This is a data memo, not financial advice. Verify every number against its source before acting.",
     "keyNumbers": {
       "price": 0.00000187,
-      "marketCap": 164909841,
-      "fdv": 164909841,
-      "volume24h": 17191911,
-      "change24h": -1.98228,
-      "change7d": -9.05397,
-      "change30d": -31.65586,
+      "marketCap": 164398001,
+      "fdv": 164398001,
+      "volume24h": 16074071,
+      "change24h": -1.17759,
+      "change7d": -7.87572,
+      "change30d": -33.34967,
       "ath": 0.00005825,
-      "athChangePct": -96.78297,
-      "liquidityUsd": 189212.12,
-      "circulatingSupply": 87994254073925.1,
-      "totalSupply": 87994254117663.52,
+      "athChangePct": -96.79223,
+      "liquidityUsd": 189120.5,
+      "circulatingSupply": 87994254063374.61,
+      "totalSupply": 87994254063375.61,
       "holders": null
     }
   },
@@ -129,120 +129,120 @@
     "days": 7,
     "points": [
       {
-        "t": 1796320800000,
-        "p": 0.000002054440684820008
+        "t": 1796328000000,
+        "p": 0.0000020064825293424607
       },
       {
-        "t": 1796342400000,
-        "p": 0.0000020555221141239087
+        "t": 1796349600000,
+        "p": 0.0000020721329375092286
       },
       {
-        "t": 1796364000000,
-        "p": 0.0000019948284331550617
+        "t": 1796371200000,
+        "p": 0.0000020005276345835793
       },
       {
-        "t": 1796385600000,
-        "p": 0.0000019841497855339033
+        "t": 1796392800000,
+        "p": 0.0000020151639521342847
       },
       {
-        "t": 1796407200000,
-        "p": 0.0000019674264417920682
+        "t": 1796414400000,
+        "p": 0.0000019453373775555013
       },
       {
-        "t": 1796428800000,
-        "p": 0.0000017040115962826712
+        "t": 1796436000000,
+        "p": 0.000001643602557746613
       },
       {
-        "t": 1796450400000,
-        "p": 0.0000017572594401724992
+        "t": 1796457600000,
+        "p": 0.0000017635749873348609
       },
       {
-        "t": 1796472000000,
-        "p": 0.000001715149704823582
+        "t": 1796479200000,
+        "p": 0.0000016794140256106465
       },
       {
-        "t": 1796493600000,
-        "p": 0.0000017408684163172502
+        "t": 1796500800000,
+        "p": 0.000001714229743808184
       },
       {
-        "t": 1796515200000,
-        "p": 0.000001755069666385496
+        "t": 1796522400000,
+        "p": 0.0000017704447920874255
       },
       {
-        "t": 1796536800000,
-        "p": 0.000001747507097210674
+        "t": 1796544000000,
+        "p": 0.0000017646931332831686
       },
       {
-        "t": 1796558400000,
-        "p": 0.0000018067294085505953
+        "t": 1796565600000,
+        "p": 0.0000018545302132616146
       },
       {
-        "t": 1796580000000,
-        "p": 0.0000018892713175746933
+        "t": 1796587200000,
+        "p": 0.000001881578119564964
       },
       {
-        "t": 1796601600000,
-        "p": 0.000001872062854506411
+        "t": 1796608800000,
+        "p": 0.000001890086869396323
       },
       {
-        "t": 1796623200000,
-        "p": 0.000001933713457014632
+        "t": 1796630400000,
+        "p": 0.0000019577367728200443
       },
       {
-        "t": 1796644800000,
-        "p": 0.000001964593399132315
+        "t": 1796652000000,
+        "p": 0.0000019229486814579015
       },
       {
-        "t": 1796666400000,
-        "p": 0.0000019276201138590655
+        "t": 1796673600000,
+        "p": 0.000001932907054514118
       },
       {
-        "t": 1796688000000,
-        "p": 0.0000019258611820334096
+        "t": 1796695200000,
+        "p": 0.0000019309030067003282
       },
       {
-        "t": 1796709600000,
-        "p": 0.0000019438409841867233
+        "t": 1796716800000,
+        "p": 0.0000019316377773613976
       },
       {
-        "t": 1796731200000,
-        "p": 0.0000019273883580516642
+        "t": 1796738400000,
+        "p": 0.0000019225475235222737
       },
       {
-        "t": 1796752800000,
-        "p": 0.000001908411623169098
+        "t": 1796760000000,
+        "p": 0.0000018993931364454079
       },
       {
-        "t": 1796774400000,
-        "p": 0.0000018893486154988811
+        "t": 1796781600000,
+        "p": 0.0000018861158392807376
       },
       {
-        "t": 1796796000000,
-        "p": 0.0000018833217743966238
+        "t": 1796803200000,
+        "p": 0.000001895654123297246
       },
       {
-        "t": 1796817600000,
-        "p": 0.0000018851232842532482
+        "t": 1796824800000,
+        "p": 0.000001911015019069339
       },
       {
-        "t": 1796839200000,
-        "p": 0.0000019119075745783033
+        "t": 1796846400000,
+        "p": 0.0000019048109459199
       },
       {
-        "t": 1796860800000,
-        "p": 0.0000019086824794788973
+        "t": 1796868000000,
+        "p": 0.0000018628348724072073
       },
       {
-        "t": 1796882400000,
-        "p": 0.0000018934939763968607
+        "t": 1796889600000,
+        "p": 0.0000019157295444812906
       },
       {
-        "t": 1796904000000,
-        "p": 0.0000018929926783872025
+        "t": 1796911200000,
+        "p": 0.0000018923011718064374
       },
       {
-        "t": 1796925380000,
-        "p": 0.000001874005751696511
+        "t": 1796930580000,
+        "p": 0.0000018699664349816746
       }
     ]
   },
@@ -252,38 +252,38 @@
       "pairAddress": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
       "baseSymbol": "Bonk",
       "quoteSymbol": "USDC",
-      "priceUsd": 0.000001878,
-      "liquidityUsd": 189212.12,
-      "volume24h": 113372.68,
-      "change24h": -1.97,
-      "change6h": null,
+      "priceUsd": 0.000001863,
+      "liquidityUsd": 189120.5,
+      "volume24h": 103738.14,
+      "change24h": -1.16,
+      "change6h": -1.04,
       "change5m": null,
-      "txns24h": 1048,
-      "buys24h": 382,
-      "sells24h": 666,
+      "txns24h": 1360,
+      "buys24h": 489,
+      "sells24h": 871,
       "pairCreatedAt": 1752767469000,
       "url": "https://dexscreener.com/solana/31p1hptjhfo6zd8obqkfutnxqkggpyi7yceafsykw777",
-      "fdv": 166918029,
-      "marketCap": 166918029
+      "fdv": 165618040,
+      "marketCap": 165618040
     },
     {
       "dex": "orca",
       "pairAddress": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
       "baseSymbol": "Bonk",
       "quoteSymbol": "SOL",
-      "priceUsd": 0.000001876,
-      "liquidityUsd": 182883.9,
-      "volume24h": 96470.56,
-      "change24h": -1.77,
-      "change6h": -0.64,
-      "change5m": 0.19,
-      "txns24h": 7643,
-      "buys24h": 3031,
-      "sells24h": 4612,
+      "priceUsd": 0.000001866,
+      "liquidityUsd": 183717.88,
+      "volume24h": 100978.07,
+      "change24h": -1.35,
+      "change6h": -1.07,
+      "change5m": 0.07,
+      "txns24h": 7547,
+      "buys24h": 3057,
+      "sells24h": 4490,
       "pairCreatedAt": 1671980424000,
       "url": "https://dexscreener.com/solana/5zpyutju9ee6jfymdgok7f6s5kczqtc9fomp3uekuya9",
-      "fdv": 166788824,
-      "marketCap": 166788824
+      "fdv": 165851323,
+      "marketCap": 165851323
     },
     {
       "dex": "orca",
@@ -292,13 +292,13 @@
       "quoteSymbol": "SOL",
       "priceUsd": 0.000001894,
       "liquidityUsd": 79824.55,
-      "volume24h": 365.8,
-      "change24h": -0.86,
+      "volume24h": 341.41,
+      "change24h": 0.96,
       "change6h": -0.45,
       "change5m": null,
-      "txns24h": 130,
+      "txns24h": 123,
       "buys24h": 101,
-      "sells24h": 29,
+      "sells24h": 22,
       "pairCreatedAt": 1671846116000,
       "url": "https://dexscreener.com/solana/bqnpcddlpv2pfdaalnvidmn3g93rp2p5ordgey2sjgez",
       "fdv": 168356994,
@@ -307,38 +307,39 @@
   ],
   "comparables": [],
   "onchain": {
-    "supply": 87994254073925.1,
-    "supplyRaw": "8799425407392508670",
+    "supply": 87994254063374.61,
+    "supplyRaw": "8799425406337460643",
     "decimals": 5,
     "mintAuthority": null,
     "freezeAuthority": null,
     "recentSignatures": [
       {
-        "signature": "2m825BAb93dVWYttYoTfHhPcSeTaamZ5tN93cZByGm1M9P1txGQNjNtMyZzyZCNFQCx1Nr52d94mu83pcMqiTprx",
-        "slot": 479891672,
-        "blockTime": 1796925441
+        "signature": "2Hyy5p7wR1V57icr5ZxfxWrT6f61iGNbWTy4DSSuGRtmDDUEZmxyX79rY3pRGjNwdYUi6PyoUmLjvxTYG6Wdvyfc",
+        "slot": 479916031,
+        "blockTime": 1796930670
       },
       {
-        "signature": "4tB9XxXwYeJzzgUHusXtW73di4TUF28q8uu67tfWz73r5JxXQFvSDF5e7wgruq9eQALjt31soLrHonySneKzFZpZ",
-        "slot": 479891670,
-        "blockTime": 1796925440
+        "signature": "5M3Yv2zX2wRcuQCtv35WaxCkruWZjkKZFzRpxN5xMWffZMcVnDBEUdUvRoSM1YUG7RwXbPfVWUo1NxSgms5eSjbz",
+        "slot": 479916029,
+        "blockTime": 1796930669
       },
       {
-        "signature": "4kswBTLuRg1MyLdp646gajEGENEdKn3u8682TkSLyLCAPJz5hwvFNZr7bZ6gdVmtr577TSHrYvr2noHsiatc8zK5",
-        "slot": 479891665,
-        "blockTime": 1796925439
+        "signature": "4T6a9vpXiLR2qwrSCJv81H5zGXqeC9FHwZED2uBDYwqgUK6iRbip1Smj1WRFmkk3rkSqQ9AyEaJnzEh9UJrV2mGi",
+        "slot": 479916024,
+        "blockTime": 1796930668
       },
       {
-        "signature": "5Jkf3thzPVk1K5Wxc33wmy5mhLohiAah5ydqM5wmjMrJe48nXnCetVCoBDGmi8DG1jjh6Jem9pywpmTsnrTWhoiy",
-        "slot": 479891661,
-        "blockTime": 1796925439
+        "signature": "2k3azhdC7quArnCaxEX5xUb3ghnsgJU67CEMgCLXJR6CYJ1EZrxgJoVKhE7khwSH9AX6ZTopyn69A8CtrH2Vq9M2",
+        "slot": 479916023,
+        "blockTime": 1796930668
       },
       {
-        "signature": "SugLNbBe8TxWVS1YG6SZWdaTM68C14eqSXNMWDWV5dyc8gS6dkHowRPVnr6VoafKNV4rrgEfz3jg7RRgRFW11Ja",
-        "slot": 479891654,
-        "blockTime": 1796925437
+        "signature": "4usVhcnmDEGsGxrMqrfyzM4uT2Q2WHUJmiE4JXLDwRRyDo1DbYaNVLJgi42mcRtH6jmcpSzaWPxM2Fg3U2Ng2iyX",
+        "slot": 479915976,
+        "blockTime": 1796930657
       }
-    ]
+    ],
+    "partialErrors": {}
   },
   "proInfo": null,
   "errors": {
@@ -356,7 +357,7 @@
       "what": "Top DEX pairs, liquidity, 24h volume, pair age"
     },
     {
-      "name": "Solana RPC (mainnet-beta)",
+      "name": "Solana RPC (mainnet-beta + fallback)",
       "what": "Token supply, mint authority, freeze authority, recent signatures"
     }
   ],

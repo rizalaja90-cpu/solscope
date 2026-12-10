@@ -35,7 +35,16 @@
         <button type="button" data-token="JUP">JUP</button>
         <button type="button" data-token="WIF">WIF</button>
       </div>
-      <p class="fine">Runs entirely in your browser against the public CoinGecko API, DexScreener and Solana RPC. No key, no account, no data leaves your tab except the API calls themselves. Public CoinGecko is rate-limited — if you hit the limit, wait a minute and retry. For higher limits, use the CLI with a CoinGecko API key (see the repo README).</p>
+      <div class="key-field">
+        <label for="cg-key">CoinGecko API key <span class="opt">(optional)</span></label>
+        <div class="row">
+          <input id="cg-key" type="password" placeholder="Paste your CoinGecko Pro / Analyst key (optional)…" autocomplete="off" spellcheck="false">
+          <button id="clear-key" type="button">Clear key</button>
+        </div>
+        <p class="fine">Session-only: the key stays in this tab, is never stored, never sent anywhere except CoinGecko's API, and never committed. With a key the demo uses the Pro API — higher limits and holder data. Leave it blank to use the keyless public API.</p>
+        <p class="fine" id="key-mode">Mode: keyless public API.</p>
+      </div>
+      <p class="fine">Runs entirely in your browser against the public CoinGecko API, DexScreener and Solana RPC. No key, no account, no data leaves your tab except the API calls themselves. Public CoinGecko is rate-limited — if you hit the limit, wait a minute and retry, or paste a key above. For higher limits from the terminal, use the CLI with a CoinGecko API key (see the repo README).</p>
     </form>
     <ol id="steps" class="steps" hidden></ol>
     <p id="error" class="error" hidden></p>

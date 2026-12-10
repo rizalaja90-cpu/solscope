@@ -89,6 +89,12 @@ function cell(label, value, source) {
   return `<div class="cell"><div class="k">${esc(label)}</div><div class="v">${esc(value)}</div><div class="s">${esc(source)}</div></div>`;
 }
 
+// Authority semantics: null = renounced onchain (safe), undefined = the
+// account could not be read at all (unknown — never show as renounced).
+function authCell(v) {
+  return v === null ? 'renounced ✓' : v === undefined ? 'could not be read' : v;
+}
+
 function render(report, isSample) {
   const { token, analysis, chart, pairs, comparables, onchain } = report;
   const k = analysis.keyNumbers;
@@ -173,11 +179,18 @@ function render(report, isSample) {
 
   $('onchain').innerHTML = onchain
     ? [
-        cell('Total supply', onchain.supply !== null ? Math.floor(onchain.supply).toLocaleString() : 'n/a', 'Solana RPC'),
+        cell('Total supply', onchain.supply != null ? Math.floor(onchain.supply).toLocaleString() : 'could not be read', 'Solana RPC'),
         cell('Decimals', onchain.decimals ?? 'n/a', 'Solana RPC'),
-        cell('Mint authority', onchain.mintAuthority ?? 'renounced ✓', 'Solana RPC'),
-        cell('Freeze authority', onchain.freezeAuthority ?? 'renounced ✓', 'Solana RPC'),
-        cell('Recent signatures', String(onchain.recentSignatures.length), 'Solana RPC'),
+        cell('Mint authority', authCell(onchain.mintAuthority), 'Solana RPC'),
+        cell('Freeze authority', authCell(onchain.freezeAuthority), 'Solana RPC'),
+        cell(
+          'Recent signatures',
+          (onchain.partialErrors || {}).signatures ? 'could not be read' : String(onchain.recentSignatures.length),
+          'Solana RPC',
+        ),
+        ...((onchain.partialErrors && Object.keys(onchain.partialErrors).length
+          ? [cell('Onchain read', `partial — ${Object.keys(onchain.partialErrors).join(', ')} could not be read; other fields populated`, 'Solana RPC')]
+          : [])),
       ].join('')
     : cell('Onchain data', 'unavailable', 'Solana RPC');
 
@@ -193,9 +206,15 @@ async function run(q) {
   $('report').hidden = true;
   btn.disabled = true;
   showSteps();
+  // Optional user-pasted key, session-only: read from the input at run time,
+  // never stored (no localStorage), never committed, sent only to CoinGecko.
+  const key = ($('cg-key').value || '').trim() || null;
+  $('key-mode').textContent = key
+    ? 'Mode: CoinGecko Pro API (key provided, session-only — never stored).'
+    : 'Mode: keyless public API.';
   try {
     const report = await runDiligence(q, {
-      apiKey: null, // Public API only — never embed a key in client code.
+      apiKey: key,
       onProgress: (s) => markStep(s),
     });
     markStep('');
@@ -208,6 +227,13 @@ async function run(q) {
     btn.disabled = false;
   }
 }
+
+// The key lives only in the input element; clearing it drops it entirely.
+$('clear-key').addEventListener('click', () => {
+  $('cg-key').value = '';
+  $('key-mode').textContent = 'Mode: keyless public API.';
+  $('cg-key').focus();
+});
 
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();

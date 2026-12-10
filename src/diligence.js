@@ -6,12 +6,20 @@
  * Data sources (all live, nothing invented):
  *  - CoinGecko public API (api.coingecko.com/api/v3) — market data, price history,
  *    search, category comparables. CORE source. No key needed. Optional
- *    CG_API_KEY switches to the Pro API (pro-api.coingecko.com) for higher
- *    limits and onchain token info. NEVER embed a key in client code.
+ *    CG_API_KEY (CLI) or a user-pasted key (web demo, session-only) switches
+ *    to the Pro API (pro-api.coingecko.com) for higher limits and onchain
+ *    token info. NEVER embed a key in client code or commit one.
  *  - DexScreener public API — top DEX pairs: liquidity, 24h volume, price
- *    change, transactions, pair age. No key needed.
- *  - Solana RPC (api.mainnet-beta.solana.com) — token supply, mint authority,
- *    freeze authority, recent signatures. No key needed.
+ *    change, transactions, pair age; also a fallback to resolve a ticker to
+ *    a mint address when CoinGecko is rate-limited. No key needed.
+ *  - Solana RPC — token supply, mint authority, freeze authority, recent
+ *    signatures. Primary api.mainnet-beta.solana.com with
+ *    solana-rpc.publicnode.com as fallback; each method is fetched
+ *    independently so one flaky call never takes the whole onchain section
+ *    down. No key needed.
+ *
+ * Session-only in-memory caches (never persisted) keep repeat runs from
+ * re-burning CoinGecko calls — the usual cause of the keyless 429.
  *
  * Every number in the report carries its source. Checks with missing data
  * are skipped (not failed) and the score is normalised over the checks
@@ -21,15 +29,28 @@
 const CG_PUBLIC = 'https://api.coingecko.com/api/v3';
 const CG_PRO = 'https://pro-api.coingecko.com/api/v3';
 const DEX = 'https://api.dexscreener.com/latest/dex';
-const SOL_RPC = 'https://api.mainnet-beta.solana.com';
+// Primary first; publicnode backs up getAccountInfo / getSignaturesForAddress
+// (it 403s getTokenSupply on the free tier — supply falls back to the parsed
+// mint account, see fetchSolanaMint). Verified live 2026-12-11: Ankr public,
+// OnFinality public, GenesysGo and Alchemy demo all 403/429/dead, so they
+// are NOT in this list.
+const SOL_RPC_ENDPOINTS = ['https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com'];
 
 export const SOURCES = {
   coingecko: 'CoinGecko API',
   dexscreener: 'DexScreener API',
-  solana: 'Solana RPC (mainnet-beta)',
+  solana: 'Solana RPC (mainnet-beta + fallback)',
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Session-only in-memory caches (never persisted, never written to disk).
+// Repeat runs in one tab/process reuse fresh data instead of re-burning
+// CoinGecko calls — two back-to-back keyless runs are what trips the 429.
+const CG_CACHE_TTL_MS = 90_000;
+const cgCache = new Map(); // 'pub|pro:<url>' -> { at, data }
+const RESOLVE_CACHE_TTL_MS = 10 * 60_000;
+const resolveCache = new Map(); // query (lowercase) -> { at, identity }
 
 export function isMintAddress(s) {
   return typeof s === 'string' && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s.trim());
@@ -51,6 +72,9 @@ async function cgGet(path, { apiKey = null, params = {}, noKeyDelay = 0 } = {}) 
     if (v !== undefined && v !== null) url.searchParams.set(k, v);
   }
   if (noKeyDelay) await sleep(noKeyDelay);
+  const cacheKey = `${apiKey ? 'pro' : 'pub'}:${url.toString()}`;
+  const hit = cgCache.get(cacheKey);
+  if (hit && Date.now() - hit.at < CG_CACHE_TTL_MS) return hit.data;
   const res = await fetch(url.toString(), { headers: cgHeaders(apiKey) });
   if (res.status === 429) {
     const err = new Error(
@@ -66,7 +90,9 @@ async function cgGet(path, { apiKey = null, params = {}, noKeyDelay = 0 } = {}) 
     err.status = res.status;
     throw err;
   }
-  return res.json();
+  const data = await res.json();
+  cgCache.set(cacheKey, { at: Date.now(), data });
+  return data;
 }
 
 async function dexGet(path) {
@@ -75,8 +101,8 @@ async function dexGet(path) {
   return res.json();
 }
 
-async function solRpc(method, params) {
-  const res = await fetch(SOL_RPC, {
+async function solRpcOne(url, method, params) {
+  const res = await fetch(url, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
@@ -87,6 +113,27 @@ async function solRpc(method, params) {
   return json.result;
 }
 
+/**
+ * One RPC method with endpoint fallback + retry. mainnet-beta is the
+ * primary; publicnode backs it up. A single flaky call must never take the
+ * whole onchain section down — callers fetch each method independently
+ * (see fetchSolanaMint).
+ */
+async function solRpc(method, params) {
+  let lastErr = null;
+  for (const url of SOL_RPC_ENDPOINTS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        return await solRpcOne(url, method, params);
+      } catch (e) {
+        lastErr = e;
+        if (attempt === 0) await sleep(500);
+      }
+    }
+  }
+  throw lastErr;
+}
+
 /** Resolve a ticker or a mint address to a token identity. */
 export async function resolveToken(input, { apiKey = null } = {}) {
   const q = String(input).trim();
@@ -94,9 +141,37 @@ export async function resolveToken(input, { apiKey = null } = {}) {
   if (isMintAddress(q)) {
     return { address: q, coingeckoId: null, name: null, symbol: null };
   }
+  const cached = resolveCache.get(q.toLowerCase());
+  if (cached && Date.now() - cached.at < RESOLVE_CACHE_TTL_MS) return cached.identity;
   // Ticker / name: CoinGecko search, then confirm the Solana contract
   // address from the coin detail (search results carry no platform data).
-  const data = await cgGet('/search', { apiKey, params: { query: q }, noKeyDelay: gap });
+  let data;
+  try {
+    data = await cgGet('/search', { apiKey, params: { query: q }, noKeyDelay: gap });
+  } catch (e) {
+    if (e.code === 'CG_RATE_LIMIT') {
+      // Fallback: resolve the ticker from DexScreener's top Solana pair
+      // instead of burning more CoinGecko calls while rate-limited.
+      // The contract call afterwards still uses CoinGecko, so the report
+      // keeps its core source; only the lookup moved.
+      const dex = await dexGet(`/search?q=${encodeURIComponent(q)}`);
+      const pairs = (dex.pairs || [])
+        .filter((p) => p.chainId === 'solana')
+        .sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0));
+      const top = pairs[0];
+      if (top?.baseToken?.address) {
+        const identity = {
+          address: top.baseToken.address,
+          coingeckoId: null,
+          name: top.baseToken.name || null,
+          symbol: top.baseToken.symbol || null,
+        };
+        resolveCache.set(q.toLowerCase(), { at: Date.now(), identity });
+        return identity;
+      }
+    }
+    throw e;
+  }
   const coins = data.coins || [];
   const sameSymbol = coins.filter((c) => c.symbol && c.symbol.toUpperCase() === q.toUpperCase());
   const candidates = (sameSymbol.length ? sameSymbol : coins).slice(0, 3);
@@ -109,7 +184,9 @@ export async function resolveToken(input, { apiKey = null } = {}) {
       });
       const addr = detail?.platforms?.solana;
       if (addr) {
-        return { address: addr, coingeckoId: c.id, name: c.name, symbol: c.symbol };
+        const identity = { address: addr, coingeckoId: c.id, name: c.name, symbol: c.symbol };
+        resolveCache.set(q.toLowerCase(), { at: Date.now(), identity });
+        return identity;
       }
     } catch {
       // Try the next candidate.
@@ -184,21 +261,50 @@ export async function fetchDexPairs(address) {
   }));
 }
 
-/** Solana onchain mint facts: supply, authorities, recent activity. */
+/**
+ * Solana onchain mint facts: supply, authorities, recent activity.
+ *
+ * Each method is fetched INDEPENDENTLY (allSettled): one flaky RPC call
+ * used to take the whole onchain section down to "unavailable" — that is
+ * what happened in the live browser check (11 Dec 2026 ~01:02 WIB).
+ * A failed method is reported in `partialErrors`; the fields it feeds
+ * show "could not be read" instead of silently vanishing.
+ *
+ * Authority semantics (never conflate them):
+ *  - null      = the authority is renounced (read onchain, safe)
+ *  - undefined = the account could not be read at all (unknown, skipped)
+ *  - string    = authority is still live (fails the check)
+ */
 export async function fetchSolanaMint(address) {
-  const [supply, account, sigs] = await Promise.all([
+  const [supplyRes, accountRes, sigsRes] = await Promise.allSettled([
     solRpc('getTokenSupply', [address]),
     solRpc('getAccountInfo', [address, { encoding: 'jsonParsed' }]),
     solRpc('getSignaturesForAddress', [address, { limit: 5 }]),
   ]);
+  const supply = supplyRes.status === 'fulfilled' ? supplyRes.value : null;
+  const account = accountRes.status === 'fulfilled' ? accountRes.value : null;
+  const sigs = sigsRes.status === 'fulfilled' ? sigsRes.value : null;
+  if (!supply && !account && !sigs) {
+    throw new Error('Solana RPC unavailable: all three onchain calls failed on every endpoint.');
+  }
   const parsed = account?.value?.data?.parsed?.info || null;
+  // Supply fallback: the parsed mint account itself carries raw supply.
+  const supplyFromAccount =
+    parsed?.supply !== undefined && parsed?.decimals !== undefined
+      ? Number(parsed.supply) / 10 ** parsed.decimals
+      : null;
+  const partialErrors = {};
+  if (supplyRes.status === 'rejected') partialErrors.supply = supplyRes.reason?.message || 'failed';
+  if (accountRes.status === 'rejected') partialErrors.account = accountRes.reason?.message || 'failed';
+  if (sigsRes.status === 'rejected') partialErrors.signatures = sigsRes.reason?.message || 'failed';
   return {
-    supply: supply?.value?.uiAmount ?? null,
-    supplyRaw: supply?.value?.amount ?? null,
+    supply: supply?.value?.uiAmount ?? supplyFromAccount,
+    supplyRaw: supply?.value?.amount ?? parsed?.supply ?? null,
     decimals: supply?.value?.decimals ?? parsed?.decimals ?? null,
-    mintAuthority: parsed?.mintAuthority ?? null, // null = renounced
-    freezeAuthority: parsed?.freezeAuthority ?? null, // null = renounced
+    mintAuthority: parsed ? parsed.mintAuthority : undefined, // null = renounced
+    freezeAuthority: parsed ? parsed.freezeAuthority : undefined, // null = renounced
     recentSignatures: (sigs || []).map((s) => ({ signature: s.signature, slot: s.slot, blockTime: s.blockTime })),
+    partialErrors,
   };
 }
 
@@ -499,6 +605,10 @@ export async function runDiligence(input, { apiKey = null, onProgress = () => {}
   let solError = null;
   try {
     sol = await fetchSolanaMint(address);
+    const failed = Object.keys(sol.partialErrors || {});
+    if (failed.length) {
+      solError = `Solana RPC partial: ${failed.join(', ')} could not be read; the other onchain fields still populated.`;
+    }
   } catch (e) {
     solError = e.message;
   }

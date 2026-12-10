@@ -34,8 +34,9 @@ does the legwork in one run:
    plain-language memo. Checks with missing data are skipped, never
    failed, and the score is normalised over the checks that ran.
 
-Example: `BONK` scores **89/100 — LOW risk**; `RAY` scores **82/100 —
-LOW risk** (its 49% circulating supply is the weak point).
+Example: `BONK` scores **82/100 — LOW risk**; `RAY` scores **82/100 —
+LOW risk** (its 49% circulating supply is the weak point). Scores move
+with live data — these were captured 11 Dec 2026.
 
 ## Screenshots
 
@@ -71,9 +72,12 @@ No dependencies, no install step. An invalid address fails cleanly
 (`Token not found…`) instead of inventing a report.
 
 Optional: a CoinGecko Pro/Analyst key raises rate limits and adds holder
-data. Copy `.env.example` to `.env` and set `CG_API_KEY` — it is
-gitignored and **never** used in the browser demo (browser apps must never
-embed a key; the demo always uses the keyless public API).
+data. In the **web demo** there is an optional key field: paste your own
+key and the demo uses the Pro API for that tab only — the key is never
+stored (no localStorage), never sent anywhere except CoinGecko, and never
+committed. Leave it blank to use the keyless public API. In the **CLI**,
+copy `.env.example` to `.env` and set `CG_API_KEY` — it is gitignored and
+never committed.
 
 ## How CoinGecko API is used
 
@@ -91,11 +95,22 @@ chart all come from it.
 
 Without a key the public API (`api.coingecko.com/api/v3`) is used with
 polite 1.5s gaps between calls. With `CG_API_KEY` the CLI switches to
-`pro-api.coingecko.com` and adds the holder check.
+`pro-api.coingecko.com` and adds the holder check. Two things keep the
+keyless path from tripping the rate limit: a session-only in-memory cache
+(90s for CoinGecko responses, 10 min for ticker resolutions) so repeat
+runs reuse fresh data, and a DexScreener fallback that resolves a ticker
+to its mint address when the CoinGecko search call itself is rate-limited.
 
 ## How Solana is used
 
-Live Solana mainnet RPC (`api.mainnet-beta.solana.com`, no key):
+Live Solana mainnet RPC, no key — primary `api.mainnet-beta.solana.com`
+with `solana-rpc.publicnode.com` as fallback (verified live 11 Dec 2026:
+Ankr public, OnFinality public, GenesysGo and Alchemy demo all 403/429 or
+dead, so they are not used). Each method is fetched independently with a
+retry, so one flaky call never takes the whole onchain section down; a
+method that genuinely cannot be read is reported as "could not be read"
+instead of silently vanishing, and supply falls back to the parsed mint
+account when `getTokenSupply` fails.
 
 | Method | Used for |
 | --- | --- |

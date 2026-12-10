@@ -16,8 +16,11 @@ a { color: var(--accent2); }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 24px 0; }
 label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
 .row { display: flex; gap: 10px; }
-input[type=text] { flex: 1; background: var(--panel2); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 12px 14px; font-size: 16px; font-family: ui-monospace, Menlo, monospace; min-width: 0; }
-input[type=text]:focus { outline: 2px solid var(--accent2); border-color: transparent; }
+input[type=text], input[type=password] { flex: 1; background: var(--panel2); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 12px 14px; font-size: 16px; font-family: ui-monospace, Menlo, monospace; min-width: 0; }
+input[type=text]:focus, input[type=password]:focus { outline: 2px solid var(--accent2); border-color: transparent; }
+.key-field { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.key-field .opt { color: var(--muted); font-weight: 400; }
+#clear-key { background: var(--panel2); border: 1px solid var(--line); color: var(--text); padding: 12px 16px; font-weight: 600; }
 button { cursor: pointer; border: 0; border-radius: 8px; font-size: 15px; font-weight: 700; }
 #run { background: var(--accent); color: #04241a; padding: 12px 20px; }
 #run:disabled { opacity: .5; cursor: wait; }
